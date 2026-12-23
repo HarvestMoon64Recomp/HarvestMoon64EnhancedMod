@@ -282,6 +282,12 @@ void hm64_map_loading_naming_screen_invalidate(void) {
     mapControllers[MAIN_MAP_INDEX].flags &= ~MAP_CONTROLLER_DATA_CACHED;
 }
 
+// The title screen's sprites also load over MAP_DATA_BUFFER.
+RECOMP_HOOK("initializeTitleScreen")
+void hm64_map_loading_title_screen_invalidate(void) {
+    mapControllers[MAIN_MAP_INDEX].flags &= ~MAP_CONTROLLER_DATA_CACHED;
+}
+
 // The TV content sprites are DMA'd into MAP_OBJECT_TV_TEXTURE_1 (0x802EB800),
 // the same vaddr as GROUND_OBJECTS_TEXTURE_BUFFER. Setting up the TV clobbers the
 // cached ground-object textures, so the ground-object asset cache must be
